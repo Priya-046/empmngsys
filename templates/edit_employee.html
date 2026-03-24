@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Employee{% endblock %}
+
+{% block content %}
+<h2 class="text-center">Edit Employee</h2>
+
+<form method="POST" action="/update_employee/{{ emp[0] }}" class="styled-card">
+    <div class="form-container">
+        <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Employee Name</label>
+        <input type="text" name="ename" value="{{ emp[1] }}" required>
+        
+        <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Department</label>
+        <input type="text" name="edept" value="{{ emp[2] }}" required>
+        
+        <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Salary</label>
+        <input type="number" name="esalary" value="{{ emp[3] }}" required>
+        
+        <label style="font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Phone</label>
+        <input type="text" name="ephone" value="{{ emp[4] }}" required>
+        
+        <button type="submit" class="btn">Update Employee</button>
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="/view_employee" style="color: var(--text-muted); font-size: 14px; text-decoration: none;">Cancel</a>
+    </div>
+</form>
+{% endblock %}

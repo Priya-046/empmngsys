@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Add Employee{% endblock %}
+
+{% block content %}
+<h2 class="text-center">Add Employee</h2>
+
+<form method="POST" action="/add_employee" class="styled-card">
+    <div class="form-container">
+        <input type="number" name="eid" placeholder="Employee ID" required>
+        <input type="text" name="ename" placeholder="Employee Name" required>
+        <input type="text" name="edept" placeholder="Department" required>
+        <input type="number" name="esalary" placeholder="Salary" required>
+        <input type="text" name="ephone" placeholder="Phone Number" required>
+        <button type="submit" class="btn">Add Employee</button>
+    </div>
+    <div class="text-center mt-4">
+        <a href="/dashboard" style="color: var(--text-muted); font-size: 14px; text-decoration: none;">Back to Dashboard</a>
+    </div>
+</form>
+{% endblock %}

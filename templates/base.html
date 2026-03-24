@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Employee Management System{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Styling -->
+    <style>
+        :root {
+            --primary-color: #8b5cf6; /* Vibrant Violet */
+            --primary-hover: #7c3aed;
+            --secondary-color: #ec4899; /* Pink */
+            --danger-color: #ef4444; /* Red */
+            --danger-hover: #dc2626;
+            --bg-color: #f5f3ff; /* Very soft violet-white */
+            --surface-color: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --border-focus: #c4b5fd;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.2s ease-in-out;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #1e1b4b, #4338ca, #6d28d9);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-bottom: none;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .navbar a {
+            color: #ddd6fe;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 6px 10px;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .navbar a:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: relative;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .profile-icon:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 40px; 
+            padding-top: 10px; 
+            min-width: 160px;
+            z-index: 100;
+        }
+
+        .dropdown-content {
+            background-color: var(--surface-color);
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            padding: 5px 0;
+        }
+
+        .dropdown-content a {
+            color: var(--text-main);
+            padding: 10px 20px;
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+        }
+
+        .profile-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            margin-bottom: 100px;
+        }
+
+        /* Forms & Inputs */
+        form, .styled-card {
+            background: var(--surface-color);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Standardize input widths in styled cards */
+        .form-container {
+             display: flex;
+             flex-direction: column;
+             gap: 15px;
+        }
+
+        input[type="text"], input[type="password"], input[type="email"], input[type="number"], select {
+            width: 100%;
+            padding: 12px 14px;
+            margin: 0 0 15px 0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 15px;
+            transition: var(--transition);
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            background-color: var(--surface-color);
+            box-shadow: 0 0 0 3px var(--border-focus);
+        }
+
+        /* Buttons */
+        button, input[type="submit"], .btn {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 600;
+            width: 100%;
+            transition: var(--transition);
+            display: inline-block;
+            text-align: center;
+            box-sizing: border-box;
+            box-shadow: 0 4px 6px rgba(139, 92, 246, 0.2);
+        }
+
+        button:hover, input[type="submit"]:hover, .btn:hover {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ec4899, #f43f5e);
+            box-shadow: 0 4px 6px rgba(236, 72, 153, 0.2);
+        }
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #db2777, #e11d48);
+            box-shadow: 0 6px 12px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);
+        }
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #dc2626, #ea580c);
+            box-shadow: 0 6px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Data Tables */
+        .table-container {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: var(--text-main);
+            font-size: 15px;
+        }
+
+        tbody tr {
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Table Action Buttons */
+        table button {
+            width: auto;
+            padding: 6px 12px;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+
+        /* Utility classes */
+        .text-center { text-align: center; }
+        .mt-4 { margin-top: 24px; }
+        .mb-2 { margin-bottom: 8px; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--surface-color);
+            color: var(--text-muted);
+            font-size: 14px;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            border-top: 1px solid var(--border-color);
+            z-index: 10;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <p class="navbar-title">Employee Management System</p>
+        <div class="navbar-right">
+            {% if session.get('username') %}
+            <a href="/dashboard">Dashboard</a>
+            {% else %}
+            <a href="/">Home</a>
+            <a href="/About">About</a>
+            <a href="/Contact">Contact</a>
+            {% endif %}
+
+            {% if session.get('username') %}
+            <div class="profile-dropdown">
+                <div class="profile-icon">&#128100;</div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-content">
+                        <a href="/profile">Profile</a>
+                        <a href="/logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <style>
+
+    </style>
+
+    <!-- Main Content -->
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+    <p>&copy; 2026 Employee Management System</p>
+    </footer>
+    </div>
+
+</body>
+</html>

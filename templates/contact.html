@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center;">Contact Us</h2>
+
+<div style="max-width:600px; margin:auto; background:white; padding:20px; border-radius:10px;">
+
+    <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Subject" required>
+        <textarea placeholder="Your Message" rows="5" style="width:100%; padding:8px; margin:10px 0;"></textarea>
+
+        <input type="submit" value="Send Message">
+    </form>
+
+</div>
+{% endblock %}

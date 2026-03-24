@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="styled-card text-center" style="max-width: 600px;">
+    <h2 class="mb-2" style="color: var(--primary-color);">Welcome to Dashboard</h2>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">
+        Manage your organization's employees efficiently.
+    </p>
+
+    <div style="display: flex; gap: 15px; justify-content: center;">
+        <a href="/add_employee"><button class="btn" style="width: auto;">Add Employee</button></a>
+        <a href="/view_employee"><button class="btn btn-secondary" style="width: auto;">View Employees</button></a>
+    </div>
+</div>
+{% endblock %}
